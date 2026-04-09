@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Contacto</title>
+    <link href="assets/images/logo/logowinsan.ico" rel="icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/all.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Nunito:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="assets/css/custom.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/media-query.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body data-spy="scroll" data-target="#po_header">
+    <!-- Page Loader -->
+    <div id="overlayer"></div>
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="assets/images/logo/preloader.png" alt="Logo Winsan" class="preloader-logo">
+        </div>
+    </div>
+    <!-- End Page Loader -->
+
+    <!-- Header -->
+    <header class="header sec-header po-background" id="po_header">
+        <div class="container">
+            <div class="row mx-md-0 align-items-center">
+                <!-- Logo + título -->
+                <div class="col-6 col-sm-4 page-logo">
+                    <div class="po_logo">
+                        <a href="index.html" class="main-logo-container">
+                            <img src="assets/images/logo/logopeque.png" alt="Logo" class="main-logo-img">
+                            <div class="main-logo-text">
+                                <h1>
+                                    SOLUCIONES INDUSTRIALES <br>
+                                    <span
+                                        style="display:block; text-align:center; font-size:16px; font-weight:600; color:#ddd;">
+                                        WINSAN S.A.C
+                                    </span>
+                                </h1>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Menú + contacto -->
+                <div class="col-6 col-sm-8 menu-bar p-0 d-flex justify-content-end align-items-center">
+                    <nav class="navbar navbar-expand-lg sec-navbar navbar-light nabar-own p-0">
+                        <div class="container-fluid p-0">
+                            <button class="navbar-toggler sec-navbar-toggler collapsed" type="button"
+                                data-toggle="collapse" data-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent" aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon sec-navbar-toggler">
+                                    <span class="menu_line_1"></span>
+                                    <span class="menu_line_2"></span>
+                                    <span class="menu_line_3"></span>
+                                </span>
+                            </button>
+
+                            <div class="collapse navbar-collapse po-navbar-collapse" id="navbarSupportedContent">
+                                <ul class="navbar-nav mb-0 justify-content-end" id="main_nav">
+                                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                                    <li class="nav-item text-center">
+                                        <a href="contactanos.html"
+                                            class="btn subscribe1-btn btn-sm mt-2">Contáctanos</a>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Header end -->
+
+    <!-- Hero Section -->
+    <section class="page-section bg-video-section section-button position-relative p-0" id="content">
+        <div class="po-square-shapethree"></div>
+        <div class="po-square-shapefour"></div>
+
+        <div id="bg_content_video">
+            <video controls autoplay muted id="bg_video" style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="assets/videos/contacto1.mp4" type="video/mp4">
+                <source src="assets/videos/contacto2.mp4" type="video/mp4">
+                <source src="assets/videos/contacto3.mp4" type="video/mp4">
+            </video>
+            <script>
+                const videos = [
+                    "assets/videos/contacto1.mp4",
+                    "assets/videos/contacto2.mp4",
+                    "assets/videos/contacto3.mp4"
+                ];
+                let index = 0;
+                const videoElement = document.getElementById("bg_video");
+                videoElement.src = videos[index];
+                videoElement.play();
+                videoElement.addEventListener("ended", () => {
+                    index = (index + 1) % videos.length;
+                    videoElement.src = videos[index];
+                    videoElement.play();
+                });
+            </script>
+        </div>
+
+        <div class="container">
+            <div class="row fort-page-row mx-md-0">
+                <div class="col-12 col-lg-8 col-md-10 po-left-content po-wtext mx-auto">
+                    <h1 class="content_intro polio-title po-wtext wu-line wow fadeInDown mb-0 text-center"
+                        data-wow-duration="1s" data-wow-delay=".4s">
+                        ¡Contáctanos y Cotiza con nosotros!
+                    </h1>
+                    <h2 class="conetent_title wow fadeIn text-center" data-wow-duration="1s" data-wow-delay=".5s">
+                        Soluciones Personalizadas <br>para su Proyecto Industrial
+                    </h2>
+                    <p class="short_description wow fadeIn mb-4 text-center" data-wow-duration="1s"
+                        data-wow-delay=".3s">
+                        ¿Necesita una cotización para grandes proyectos industriales? <br>
+                        Complete sus datos y genere una estimación preliminar automáticamente.
+                    </p>
+                    <div class="co-expore-btn text-center">
+                        <button class="grow_skew_forward po-btn wow fadeInUp" type="button" data-wow-delay=".4s"
+                            data-wow-duration="1s"
+                            onclick="document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});">
+                            Solicitar Cotización
+                            <i class="fa-solid fa-right-long btn-right-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Hero section end -->
+
+    <!-- Progreso de pasos -->
+    <section class="section-padding bg-light mt-5" id="progress-steps">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Información del Cliente</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Cotización</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmación</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto y Cotizador -->
+    <section class="section-padding bg-light" id="contact-section">
+        <div class="container">
+            <!-- Paso 1: Información del Cliente (visible por defecto) -->
+            <div class="row g-4 step-content" id="step1-content">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-card h-100 wow fadeIn">
+                        <div class="card-header-custom">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-feature me-3 m-3">
+                                    <i class="fas fa-user-tie fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h4 mb-1">Paso 1: Información del Cliente</h3>
+                                    <p class="mb-0 opacity-75">Complete sus datos para iniciar la cotización</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4">
+                            <div class="alert alert-info border-start border-4 border-info mb-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Importante:</strong> Los datos marcados con <span class="text-danger">*</span>
+                                son obligatorios.
+                            </div>
+
+                            <form id="clientForm">
+                                <!-- Tipo de Cliente y Razón Social -->
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Tipo de Cliente <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select form-control-custom" id="clientType" required>
+                                            <option value="">Seleccionar tipo...</option>
+                                            <option value="empresa_grande">🏢 Empresa Grande (+100 trabajadores)
+                                            </option>
+                                            <option value="empresa_mediana">🏢 Empresa Mediana</option>
+                                            <option value="empresa_pequena">🏢 Empresa Pequeña</option>
+                                            <option value="persona_natural">👤 Persona Natural</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold" id="nameLabel">Razón Social o Nombre <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-custom" id="clientName"
+                                            placeholder="Ej: Cervecerías Backus S.A.A" required>
+                                    </div>
+                                </div>
+
+                                <!-- Documento y Cargo -->
+                                <div class="row g-3 mt-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold">Tipo de Documento <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select form-control-custom" id="docType" required>
+                                            <option value="RUC">RUC</option>
+                                            <option value="DNI">DNI</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-bold">N° Documento <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-custom" id="docNumber"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <!-- Contacto -->
+                                <div class="row g-3 mt-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Teléfono / WhatsApp <span
+                                                class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="tel" class="form-control form-control-custom" id="clientPhone"
+                                                placeholder="940858489" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Correo Electrónico <span
+                                                class="text-danger">*</span></label>
+                                        <input type="email" class="form-control form-control-custom" id="clientEmail"
+                                            placeholder="ejemplo@empresa.com" required>
+                                    </div>
+                                </div>
+
+                                <!-- Información del Proyecto -->
+                                <div class="mt-4 pt-3 border-top">
+                                    <h5 class="fw-bold mb-3 text-secondary"><i
+                                            class="fas fa-project-diagram me-2"></i>Información del Proyecto</h5>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Tipo de Trabajo <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select form-control-custom" id="projectType" required>
+                                                <option value="">Seleccionar tipo...</option>
+                                                <option value="mantenimiento">🔧 Mantenimiento Industrial</option>
+                                                <option value="reparacion">🔨 Reparación de Maquinaria</option>
+                                                <option value="construccion">🏗️ Construcción / Montaje</option>
+                                                <option value="proyecto_especial">📊 Proyecto Especial</option>
+                                                <option value="taller">🔩 Trabajo en Taller</option>
+                                                <option value="entidad_gobierno">🏛️ Trabajo para Entidad</option>
+                                                <option value="limpieza_industrial">🧹 Limpieza Industrial</option>
+                                                <option value="instalacion">🔌 Instalación de Equipos</option>
+                                                <option value="otro">📝 Otro</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Cargo/Contacto <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select form-control-custom" id="clientPosition"
+                                                required>
+                                                <option value="">Seleccionar...</option>
+                                                <option value="gerente">Gerente / Director</option>
+                                                <option value="jefe_mantenimiento">Jefe de Mantenimiento</option>
+                                                <option value="ingeniero_proyectos">Ingeniero de Proyectos</option>
+                                                <option value="compras_logistica">Compras / Logística</option>
+                                                <option value="compras_logistica">Asistente</option>
+                                                <option value="otro">Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3 mt-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Duración Estimada</label>
+                                            <select class="form-select form-control-custom" id="projectDuration">
+                                                <option value="">Seleccionar...</option>
+                                                <option value="1-3">1-3 días</option>
+                                                <option value="4-7">4-7 días</option>
+                                                <option value="8-15">8-15 días</option>
+                                                <option value="16-30">16-30 días</option>
+                                                <option value="mas_30">Más de 30 días</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">Cantidad de Personal</label>
+                                            <select class="form-select form-control-custom" id="teamSize">
+                                                <option value="">Seleccionar...</option>
+                                                <option value="1-2">1-2 personas</option>
+                                                <option value="3-5">3-5 personas</option>
+                                                <option value="6-10">6-10 personas</option>
+                                                <option value="6-10">11-20 personas</option>
+                                                <option value="mas_10">Más de 20 personas</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <label class="form-label fw-bold">Descripción Detallada <span
+                                                class="text-danger">*</span></label>
+                                        <textarea class="form-control form-control-custom" id="projectDescription"
+                                            rows="4" placeholder="Describa detalladamente su proyecto..."
+                                            required></textarea>
+                                        <div class="form-text">Incluya: maquinaria involucrada, área de trabajo,
+                                            condiciones especiales, presupuesto aproximado si lo tiene.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Botón siguiente -->
+                                <div class="mt-4">
+                                    <button type="button" id="nextStepBtn" class="btn btn-winsan w-100 py-3 fw-bold">
+                                        <i class="fas fa-arrow-right me-2"></i> Continuar al Paso 2: Cotización
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 2: Cotizador (oculto inicialmente) -->
+            <div class="row g-4 step-content" id="step2-content" style="display: none;">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-card h-100 wow fadeIn">
+                        <div class="card-header-custom">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-feature me-3 m-3">
+                                    <i class="fas fa-calculator fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h3 class="h4 mb-1">Paso 2: Cotizador Automático</h3>
+                                    <p class="mb-0 opacity-75">Seleccione los servicios para su presupuesto</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4">
+                            <div class="alert alert-warning border-start border-4 border-warning mb-4">
+                                <i class="fas fa-lightbulb me-2"></i>
+                                <strong>Nota:</strong> Esta es una estimación preliminar. Para proyectos complejos, le
+                                enviaremos una cotización personalizada.
+                            </div>
+
+                            <!-- Resumen del cliente -->
+                            <div class="alert alert-info mb-4">
+                                <h6 class="mb-2"><i class="fas fa-user me-2"></i>Información del Cliente:</h6>
+                                <p class="mb-1" id="clientSummary"></p>
+                                <p class="mb-0" id="projectSummary"></p>
+                            </div>
+
+                            <!-- Controles del Cotizador -->
+                            <div class="mb-4 p-3 bg-light">
+                                <h5 class="fw-bold mb-3 text-secondary"><i class="fas fa-plus-circle me-2"></i>Agregar
+                                    Servicios</h5>
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-md-7">
+                                        <label class="form-label small fw-bold">Servicio / Insumo</label>
+                                        <select class="form-select form-control-custom" id="serviceSelect">
+                                            <option value="">-- Seleccionar --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-bold">Cantidad</label>
+                                        <input type="number" class="form-control form-control-custom"
+                                            id="serviceQuantity" value="1" min="1">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-primary w-100" id="addServiceBtn">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabla de Cotización -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold mb-3 text-secondary"><i class="fas fa-list-check me-2"></i>Items
+                                    Cotizados</h5>
+                                <div class="table-responsive quote-table">
+                                    <table class="table table-hover align-middle mb-0" id="quoteTable">
+                                        <thead>
+                                            <tr class="small">
+                                                <th width="5%">#</th>
+                                                <th width="45%">Descripción</th>
+                                                <th width="15%" class="text-center">Cant.</th>
+                                                <th width="15%" class="text-end">P. Unit.</th>
+                                                <th width="15%" class="text-end">Total</th>
+                                                <th width="5%"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="quoteTableBody" class="small">
+                                            <tr id="emptyMessage">
+                                                <td colspan="6" class="text-center py-5">
+                                                    <div class="empty-state">
+                                                        <i class="fas fa-receipt fa-3x mb-3"></i>
+                                                        <p class="text-muted mb-1">No hay servicios agregados</p>
+                                                        <small class="text-muted">Agregue servicios para
+                                                            comenzar</small>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Totales -->
+                            <div class="total-box p-4 mb-4">
+                                <h5 class="fw-bold mb-3 text-dark"><i
+                                        class="fas fa-file-invoice-dollar me-2"></i>Resumen de Cotización</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small">Subtotal:</span>
+                                            <span class="small fw-bold" id="subtotalAmount">S/. 0.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2 text-muted">
+                                            <span class="small">Gastos Generales (10.8%):</span>
+                                            <span class="small" id="gastosGenerales">S/. 0.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2 text-muted">
+                                            <span class="small">Utilidad (15%):</span>
+                                            <span class="small" id="utilidadAmount">S/. 0.00</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small">Valor de Venta:</span>
+                                            <span class="small fw-bold" id="valorVenta">S/. 0.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3 text-muted">
+                                            <span class="small">IGV (18%):</span>
+                                            <span class="small" id="igvAmount">S/. 0.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between border-top pt-2">
+                                            <span class="fw-bold">TOTAL:</span>
+                                            <span id="totalAmount" class="h5 fw-bold text-primary">S/. 0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex gap-2">
+                                <div class="row g-2 w-100">
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-outline-secondary w-100" id="prevStepBtn">
+                                            <i class="fas fa-arrow-left me-2"></i>Volver
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-outline-danger w-100" id="clearQuoteBtn"
+                                            style="display: none;">
+                                            <i class="fas fa-trash-alt me-2"></i>Limpiar
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-winsan w-100" id="finalizeQuoteBtn"
+                                            disabled>
+                                            <i class="fas fa-check-circle me-2"></i>Finalizar Cotización
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header modal-header-dark">
+                    <h5 class="modal-title" id="confirmationModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Cotización Finalizada
+                    </h5>
+                    <!-- Cambia data-bs-dismiss por data-dismiss (Bootstrap 4) -->
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-4" style="font-size: 60px; color: #25D366;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4 class="mb-3" style="color: var(--primary-winsan);">¡Cotización Generada!</h4>
+                    <p class="mb-3">
+                        Su cotización ha sido creada exitosamente con el número:
+                    </p>
+                    <div class="badge bg-light text-primary fs-5 p-3 mb-3">
+                        <span id="finalRefNumber">WINS-0000</span>
+                    </div>
+                    <p class="mb-3">
+                        Seleccione cómo desea recibirla(Primero descárguela en .pdf o .xlsx):
+                    </p>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-success w-100" id="sendWhatsAppBtn">
+                                <i class="fab fa-whatsapp me-2"></i>Enviar por WhatsApp
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-primary w-100" id="sendEmailBtn">
+                                <i class="fas fa-envelope me-2"></i>Enviar por Email
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-2 mt-2">
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-danger w-100" id="downloadPDFBtn">
+                                <i class="fas fa-file-pdf me-2"></i>Descargar PDF
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-success w-100" id="downloadExcelBtn">
+                                <i class="fas fa-file-excel me-2"></i>Descargar Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Project detail section end here-->
+    <footer id="contactUs">
+        <div class="container">
+            <div class="row">
+                <!-- Columna 1: Logo y descripción -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <div class="footer-logo mb-3">
+                            <a href="index.html">
+                                <img src="assets/images/logo/logofooter.png" alt="WINSAN Logo" class="img-fluid">
+                            </a>
+                        </div>
+                        <p class="footer-text">
+                            <strong>Soluciones Industriales WINSAN S.A.C.</strong><br>
+                            Más de 7 años brindando soluciones en mantenimiento y proyectos industriales con garantía,
+                            seguridad y experiencia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Contacto y oficina -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Contáctanos</h4>
+                        <div class="footer-contact-info">
+                            <p class="footer-text">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:solind@winsan.com" class="po-wtext"> solind@winsan.com</a>
+                            </p>
+                            <p class="footer-text">
+                                <i class="fas fa-phone-alt"></i>
+                                <a href="tel:+51940858489" class="po-wtext"> +51 940 858 489</a>
+                            </p>
+                        </div>
+
+                        <h4 class="footer-title mt-4">Nuestra Oficina</h4>
+                        <p class="footer-text">
+                            <i class="fas fa-map-marker-alt"></i> Nicolás Carnero #139<br>
+                            Motupe - Lambayeque - Perú
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Enlaces -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Enlaces</h4>
+                        <ul class="footer-link">
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                            <li><a href="proyectos.html">Proyectos</a></li>
+                            <li><a href="contactanos.html">Contáctanos</a></li>
+                            <li><a href="terminoscondiciones.html">Términos y Condiciones</a></li>
+                            <li><a href="politicasprivacidad.html">Políticas de Privacidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Columna 4: Redes sociales -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Síguenos</h4>
+                        <div class="social-link">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                        <!-- Puedes agregar contenido adicional aquí si lo necesitas -->
+                        <div class="mt-4">
+                            <p class="footer-text small">
+                                <i class="fas fa-clock"></i> Horario de atención:<br>
+                                Lunes a Viernes: 8:00 AM - 6:00 PM<br>
+                                Sábados: 8:00 AM - 1:00 PM
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea divisoria -->
+            <div class="row">
+                <div class="col-12">
+                    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer-bottom text-center">
+                        <p class="mb-0">
+                            © 2025 <strong>WINSAN S.A.C.</strong> · Todos los derechos reservados.<br>
+                            Desarrollado por <span style="color:#ff5a5f;">CocoNan Enterprise</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a id="whatsapp-btn" href="https://wa.me/51940858489" target="_blank" aria-label="Chatea con nosotros en WhatsApp"
+        class="btn btn-success d-flex align-items-center justify-content-center position-fixed"
+        style="width: 60px; height: 60px; bottom: 20px; right: 20px; z-index: 1035;">
+        <i class="fab fa-whatsapp fa-2x"></i>
+    </a>
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="assets/js/contactanos.js"></script>
+</body>
+
+</html>

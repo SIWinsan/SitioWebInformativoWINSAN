@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Contacto - WINSAN S.A.C</title>
+    <link href="assets/images/logo/logowinsan.ico" rel="icon">
+
+    <!-- Estilos externos (ordenados) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Nunito:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="assets/css/media-query.css">
+
+    <style>
+        /* ===== ESTILOS DEL MODAL (CORREGIDOS) ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-content-custom {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 95%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            color: #333;
+            max-height: 90vh;
+            overflow-y: auto;
+            /* Por si el contenido es muy alto */
+        }
+
+        /* Forzar que todos los campos sean cliqueables y legibles */
+        .modal-content-custom input,
+        .modal-content-custom select,
+        .modal-content-custom textarea {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff !important;
+            color: #333 !important;
+            font-size: 14px;
+            cursor: pointer;
+            pointer-events: auto;
+            /* Asegura que reciban el clic */
+            -webkit-appearance: none;
+            /* Opcional: quita estilos nativos problemáticos */
+            appearance: none;
+        }
+
+        /* Flecha personalizada para selects (opcional, mejora la experiencia) */
+        .modal-content-custom select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+
+        .next-btn,
+        .btn-ws,
+        .btn-email {
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            transition: opacity 0.2s;
+        }
+
+        .next-btn {
+            background: #0c356a;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-ws {
+            background: #25d366;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-email {
+            background: #d44638;
+            color: white;
+            flex: 1;
+        }
+
+        .next-btn:hover,
+        .btn-ws:hover,
+        .btn-email:hover {
+            opacity: 0.9;
+        }
+
+        .contact-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .back-btn-custom {
+            display: block;
+            margin-top: 15px;
+            cursor: pointer;
+            text-decoration: underline;
+            color: #0c356a;
+        }
+
+        .close-btn-custom {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .close-btn-custom:hover {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target="#po_header">
+
+    <!-- Page Loader -->
+    <div id="overlayer"></div>
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="assets/images/logo/preloader.png" alt="Logo Winsan" class="preloader-logo">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header sec-header po-background" id="po_header">
+        <div class="container">
+            <div class="row mx-md-0 align-items-center">
+                <div class="col-6 col-sm-4 page-logo">
+                    <div class="po_logo">
+                        <a href="index.html" class="main-logo-container">
+                            <img src="assets/images/logo/logopeque.png" alt="Logo" class="main-logo-img">
+                            <div class="main-logo-text">
+                                <h1>SOLUCIONES INDUSTRIALES <br><span
+                                        style="display:block; text-align:center; font-size:16px; font-weight:600; color:#ddd;">WINSAN
+                                        S.A.C</span></h1>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-8 menu-bar p-0 d-flex justify-content-end align-items-center">
+                    <nav class="navbar navbar-expand-lg sec-navbar navbar-light nabar-own p-0">
+                        <div class="container-fluid p-0">
+                            <button class="navbar-toggler sec-navbar-toggler collapsed" type="button"
+                                data-toggle="collapse" data-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent" aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon sec-navbar-toggler">
+                                    <span class="menu_line_1"></span><span class="menu_line_2"></span><span
+                                        class="menu_line_3"></span>
+                                </span>
+                            </button>
+                            <div class="collapse navbar-collapse po-navbar-collapse" id="navbarSupportedContent">
+                                <ul class="navbar-nav mb-0 justify-content-end" id="main_nav">
+                                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                                    <li class="nav-item text-center"><a href="contactanos.html"
+                                            class="btn subscribe1-btn btn-sm mt-2">Contáctanos</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección principal con video de fondo -->
+    <section class="page-section bg-video-section section-button position-relative p-0" id="content">
+        <div class="po-square-shapethree"></div>
+        <div class="po-square-shapefour"></div>
+        <div id="bg_content_video">
+            <video autoplay muted loop id="bg_video" style="width:100%; height:100%; object-fit:cover;">
+                <source src="assets/videos/contacto1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="container">
+            <div class="row fort-page-row mx-md-0">
+                <div class="col-12 col-lg-8 col-md-10 po-left-content po-wtext mx-auto">
+                    <h1 class="content_intro polio-title po-wtext wu-line wow fadeInDown mb-0 text-center"
+                        data-wow-duration="1s" data-wow-delay=".4s">¡Contáctanos y Cotiza con nosotros!</h1>
+                    <h2 class="conetent_title wow fadeIn text-center" data-wow-duration="1s" data-wow-delay=".5s">
+                        Soluciones Personalizadas <br>para su Proyecto Industrial</h2>
+                    <p class="short_description wow fadeIn mb-4 text-center" data-wow-duration="1s"
+                        data-wow-delay=".3s">Complete sus datos y genere una estimación preliminar automáticamente.</p>
+                    <div class="co-expore-btn text-center">
+                        <!-- Botón que abre el modal (evento manejado por JS) -->
+                        <a href="https://wa.me/51940858489" target="_blank" style="text-decoration: none;">
+                            <button class="grow_skew_forward po-btn wow fadeInUp" type="button">
+                                Solicitar Cotización
+                                <i class="fa-solid fa-right-long btn-right-arrow"></i>
+                            </button>
+                        </a>
+                    </div>
+
+                    <!-- MODAL DE COTIZACIÓN -->
+                    <div id="quoteModal" class="modal-overlay">
+                        <div class="modal-content-custom animate__animated animate__fadeInDown">
+                            <span class="close-btn-custom" id="closeModalBtn">&times;</span>
+
+                            <!-- Paso 1: Formulario -->
+                            <div id="step1">
+                                <h3 style="color: #0c356a; text-align: center;">Datos de Cotización</h3>
+                                <form id="quoteForm" onsubmit="return false;">
+                                    <select id="clientType" required>
+                                        <option value="" disabled selected>Tipo de Cliente *</option>
+                                        <option value="empresa_grande">🏢 Empresa Grande</option>
+                                        <option value="empresa_mediana">🏢 Empresa Mediana</option>
+                                        <option value="empresa_pequena">🏢 Empresa Pequeña</option>
+                                        <option value="persona_natural">👤 Persona Natural</option>
+                                    </select>
+
+                                    <input type="text" id="userName" placeholder="Nombre o Razón Social *" required>
+
+                                    <div style="display: flex; gap: 5px;">
+                                        <select id="docType" style="width: 35%;">
+                                            <option value="DNI">DNI</option>
+                                            <option value="RUC">RUC</option>
+                                        </select>
+                                        <input type="text" id="userId" placeholder="N° Documento *" style="width: 65%;"
+                                            maxlength="8" required>
+                                    </div>
+
+                                    <select id="clientPosition" required>
+                                        <option value="" disabled selected>Cargo del contacto *</option>
+                                        <option value="Gerente">Gerente / Director</option>
+                                        <option value="Jefe Mantenimiento">Jefe de Mantenimiento</option>
+                                        <option value="Logística">Logística / Compras</option>
+                                        <option value="Particular">Propietario / Particular</option>
+                                    </select>
+
+                                    <select id="workType" required>
+                                        <option value="" disabled selected>Tipo de servicio *</option>
+                                        <option value="Mantenimiento">Mantenimiento</option>
+                                        <option value="Construcción">Construcción</option>
+                                        <option value="Soldadura Especializada">Soldadura Especializada</option>
+                                    </select>
+
+                                    <textarea id="workDesc" placeholder="Descripción breve del trabajo *" rows="2"
+                                        required></textarea>
+
+                                    <select id="durationSelect">
+                                        <option value="Indefinido">Tiempo: Indefinido</option>
+                                        <option value="Hasta 1 semana">Hasta 1 semana</option>
+                                        <option value="custom">Personalizado...</option>
+                                    </select>
+                                    <input type="text" id="customDuration"
+                                        placeholder="Especifique tiempo (ej: 15 días)" style="display:none;">
+
+                                    <button type="button" class="next-btn" id="continueBtn">CONTINUAR</button>
+                                </form>
+                            </div>
+
+                            <!-- Paso 2: Selección de envío -->
+                            <div id="step2" style="display: none; text-align: center;">
+                                <h3 style="color: #0c356a;">¿Cómo desea recibirla?</h3>
+                                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Se generará un PDF
+                                    automático y se enviará copia a la empresa.</p>
+                                <div class="contact-options">
+                                    <button class="btn-ws" id="sendWhatsAppBtn"><i class="fab fa-whatsapp"></i>
+                                        WHATSAPP</button>
+                                    <button class="btn-email" id="sendEmailBtn"><i class="fas fa-envelope"></i>
+                                        EMAIL</button>
+                                </div>
+                                <span class="back-btn-custom" id="backToStep1Btn">Regresar a corregir datos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (sin cambios funcionales) -->
+    <footer id="contactUs">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <div class="footer-logo mb-3"><a href="index.html"><img src="assets/images/logo/logofooter.png"
+                                    alt="WINSAN Logo" class="img-fluid"></a></div>
+                        <p class="footer-text"><strong>Soluciones Industriales WINSAN S.A.C.</strong><br>Más de 7 años
+                            brindando soluciones en mantenimiento y proyectos industriales con garantía, seguridad y
+                            experiencia.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Contáctanos</h4>
+                        <p class="footer-text"><i class="fas fa-envelope"></i> <a href="mailto:solind@winsan.com"
+                                class="po-wtext">solind@winsan.com</a></p>
+                        <p class="footer-text"><i class="fas fa-phone-alt"></i> <a href="tel:+51940858489"
+                                class="po-wtext">+51 940 858 489</a></p>
+                        <h4 class="footer-title mt-4">Nuestra Oficina</h4>
+                        <p class="footer-text"><i class="fas fa-map-marker-alt"></i> Nicolás Carnero #139<br>Motupe -
+                            Lambayeque - Perú</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Enlaces</h4>
+                        <ul class="footer-link">
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                            <li><a href="proyectos.html">Proyectos</a></li>
+                            <li><a href="contactanos.html">Contáctanos</a></li>
+                            <li><a href="terminoscondiciones.html">Términos y Condiciones</a></li>
+                            <li><a href="politicasprivacidad.html">Políticas de Privacidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Síguenos</h4>
+                        <div class="social-link"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i
+                                    class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a
+                                href="#"><i class="fab fa-linkedin-in"></i></a></div>
+                        <div class="mt-4">
+                            <p class="footer-text small"><i class="fas fa-clock"></i> Horario de atención:<br>Lunes a
+                                Viernes: 8:00 AM - 6:00 PM<br>Sábados: 8:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 <strong>WINSAN S.A.C.</strong> · Todos los derechos
+                        reservados.<br>Desarrollado por <span style="color:#ff5a5f;">CocoNan Enterprise</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante WhatsApp -->
+    <a id="whatsapp-btn" href="https://wa.me/51940858489" target="_blank" aria-label="Chatea con nosotros en WhatsApp"
+        class="btn btn-success rounded-circle d-flex align-items-center justify-content-center position-fixed"
+        style="width:60px; height:60px; bottom:20px; right:20px; z-index:1035;"><i
+            class="fab fa-whatsapp fa-2x"></i></a>
+
+    <!-- Scripts externos -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+
+    <!-- Script principal con lógica de negocio y eventos -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Configuración
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsZLcEDP74eeh_MX38wAiADUAbguW7qGjLHV0KiAy7izZ806EeTSJ0I71weJE5VTuK/exec";
+            const WHATSAPP_NUMBER = "51940858489";
+            const EMAIL_TO = "solind@winsan.com";
+
+            // Elementos del DOM
+            const modal = document.getElementById('quoteModal');
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const openBtn = document.getElementById('openModalBtn');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const continueBtn = document.getElementById('continueBtn');
+            const backBtn = document.getElementById('backToStep1Btn');
+            const sendWspBtn = document.getElementById('sendWhatsAppBtn');
+            const sendEmailBtn = document.getElementById('sendEmailBtn');
+
+            // Inputs específicos
+            const docType = document.getElementById('docType');
+            const userId = document.getElementById('userId');
+            const durationSelect = document.getElementById('durationSelect');
+            const customDuration = document.getElementById('customDuration');
+
+            // Función para abrir el modal
+            function openModal() {
+                step2.style.display = 'none';
+                step1.style.display = 'block';
+                modal.style.display = 'flex';
+                // Forzar actualización (útil en algunos navegadores)
+                void modal.offsetHeight;
+            }
+
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            function showStep1() {
+                step2.style.display = 'none';
+                step1.style.display = 'block';
+            }
+
+            // Validación dinámica de documento
+            function updateDocValidation() {
+                const type = docType.value;
+                userId.value = '';
+                userId.maxLength = (type === 'DNI') ? 8 : 11;
+                userId.placeholder = (type === 'DNI') ? '8 dígitos' : '11 dígitos';
+            }
+
+            // Mostrar/ocultar campo de duración personalizada
+            function toggleCustomDuration() {
+                const val = durationSelect.value;
+                customDuration.style.display = (val === 'custom') ? 'block' : 'none';
+                if (val !== 'custom') customDuration.value = '';
+            }
+
+            // Validar paso 1 y avanzar
+            function validateAndContinue() {
+                const nameVal = document.getElementById('userName').value.trim();
+                const docNum = userId.value.trim();
+                const docTypeVal = docType.value;
+                const clientTypeVal = document.getElementById('clientType').value;
+                const positionVal = document.getElementById('clientPosition').value;
+                const workTypeVal = document.getElementById('workType').value;
+                const workDescVal = document.getElementById('workDesc').value.trim();
+
+                if (nameVal.length < 2) {
+                    Swal.fire('Error', 'El nombre o razón social debe tener al menos 2 caracteres.', 'error');
+                    return;
+                }
+
+                const docRegex = /^\d+$/;
+                if (docTypeVal === 'DNI' && (docNum.length !== 8 || !docRegex.test(docNum))) {
+                    Swal.fire('Error', 'El DNI debe tener 8 números.', 'error');
+                    return;
+                }
+                if (docTypeVal === 'RUC' && (docNum.length !== 11 || !docRegex.test(docNum))) {
+                    Swal.fire('Error', 'El RUC debe tener 11 números.', 'error');
+                    return;
+                }
+
+                if (!clientTypeVal || !positionVal || !workTypeVal || !workDescVal) {
+                    Swal.fire('Campos incompletos', 'Por favor llena todos los datos obligatorios.', 'warning');
+                    return;
+                }
+
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+            }
+
+            // Recoger datos del formulario
+            function getFormData() {
+                const dur = durationSelect.value;
+                return {
+                    tipoCliente: document.getElementById('clientType').value,
+                    nombre: document.getElementById('userName').value.trim(),
+                    tipoDoc: docType.value,
+                    documento: userId.value.trim(),
+                    cargo: document.getElementById('clientPosition').value,
+                    servicio: document.getElementById('workType').value,
+                    descripcion: document.getElementById('workDesc').value.trim(),
+                    duracion: (dur === 'custom') ? customDuration.value.trim() || 'Personalizado' : dur
+                };
+            }
+
+            async function saveToGoogleSheets(data) {
+                try {
+                    const params = new URLSearchParams(data);
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: params
+                    });
+                } catch (error) {
+                    console.warn("Error al enviar a Sheets:", error);
+                }
+            }
+
+            function generatePDF(data) {
+                return new Promise((resolve) => {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+                    const azulWinsan = [12, 53, 106];
+                    const logoImg = "assets/images/logo/preloader.png";
+
+                    const img = new Image();
+                    img.src = logoImg;
+                    img.onload = function () {
+                        doc.setFillColor(azulWinsan[0], azulWinsan[1], azulWinsan[2]);
+                        doc.rect(0, 0, 210, 40, 'F');
+                        doc.addImage(img, 'PNG', 15, 7, 26, 26);
+                        doc.setTextColor(255, 255, 255);
+                        doc.setFontSize(16);
+                        doc.text("SOLUCIONES INDUSTRIALES WINSAN S.A.C", 50, 18);
+                        doc.setFontSize(10);
+                        doc.text("COTIZACIÓN PRELIMINAR AUTOMÁTICA", 50, 28);
+
+                        doc.autoTable({
+                            startY: 50,
+                            head: [['CAMPO', 'DETALLE']],
+                            body: [
+                                ['CLIENTE', data.nombre.toUpperCase()],
+                                ['TIPO', data.tipoCliente.replace(/_/g, ' ').toUpperCase()],
+                                ['DOCUMENTO', `${data.tipoDoc}: ${data.documento}`],
+                                ['CONTACTO / CARGO', data.cargo.toUpperCase()],
+                                ['SERVICIO', data.servicio],
+                                ['DESCRIPCIÓN', data.descripcion],
+                                ['TIEMPO', data.duracion]
+                            ],
+                            headStyles: { fillColor: azulWinsan }
+                        });
+                        doc.save(`Cotizacion_WINSAN_${data.nombre.substring(0, 10)}.pdf`);
+                        resolve();
+                    };
+                    img.onerror = function () {
+                        // Si no carga el logo, generar sin imagen
+                        doc.setFillColor(azulWinsan[0], azulWinsan[1], azulWinsan[2]);
+                        doc.rect(0, 0, 210, 40, 'F');
+                        doc.setTextColor(255, 255, 255);
+                        doc.setFontSize(16);
+                        doc.text("SOLUCIONES INDUSTRIALES WINSAN S.A.C", 50, 18);
+                        doc.setFontSize(10);
+                        doc.text("COTIZACIÓN PRELIMINAR AUTOMÁTICA", 50, 28);
+                        doc.autoTable({
+                            startY: 50,
+                            head: [['CAMPO', 'DETALLE']],
+                            body: [
+                                ['CLIENTE', data.nombre.toUpperCase()],
+                                ['TIPO', data.tipoCliente.replace(/_/g, ' ').toUpperCase()],
+                                ['DOCUMENTO', `${data.tipoDoc}: ${data.documento}`],
+                                ['CONTACTO / CARGO', data.cargo.toUpperCase()],
+                                ['SERVICIO', data.servicio],
+                                ['DESCRIPCIÓN', data.descripcion],
+                                ['TIEMPO', data.duracion]
+                            ],
+                            headStyles: { fillColor: azulWinsan }
+                        });
+                        doc.save(`Cotizacion_WINSAN_${data.nombre.substring(0, 10)}.pdf`);
+                        resolve();
+                    };
+                });
+            }
+
+            async function sendAction(mode) {
+                const data = getFormData();
+                if (!data.nombre || !data.documento) {
+                    Swal.fire('Error', 'Faltan datos. Por favor vuelve a intentar.', 'error');
+                    return;
+                }
+
+                Swal.fire({ title: 'Procesando...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+                await saveToGoogleSheets(data);
+                await generatePDF(data);
+
+                const msg = encodeURIComponent(`Hola WINSAN S.A.C, soy ${data.nombre} (${data.cargo}). Solicito cotización para ${data.servicio}. Adjunto resumen.`);
+
+                setTimeout(() => {
+                    Swal.close();
+                    if (mode === 'whatsapp') {
+                        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+                    } else {
+                        window.location.href = `mailto:${EMAIL_TO}?subject=Cotización - ${data.nombre}&body=${msg}`;
+                    }
+                    closeModal();
+                }, 500);
+            }
+
+            // ===== ASIGNACIÓN DE EVENTOS =====
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            continueBtn.addEventListener('click', validateAndContinue);
+            backBtn.addEventListener('click', showStep1);
+            sendWspBtn.addEventListener('click', () => sendAction('whatsapp'));
+            sendEmailBtn.addEventListener('click', () => sendAction('email'));
+
+            docType.addEventListener('change', updateDocValidation);
+            durationSelect.addEventListener('change', toggleCustomDuration);
+
+            // Cerrar modal si se hace clic fuera del contenido (opcional)
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            // Inicializar validación de documento
+            updateDocValidation();
+            // Asegurar que el modal esté oculto al inicio
+            modal.style.display = 'none';
+        })();
+    </script>
+</body>
+
+</html>

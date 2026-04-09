@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es-PE" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Nuestros Proyectos - Soluciones Industriales WINSAN S.A.C</title>
+    <link href="assets/images/logo/logowinsan.ico" rel="icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/all.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans&family=Nunito:wght@800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="assets/css/custom.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/media-query.css">
+    <style>
+        /* Estilos adicionales específicos para proyectos */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/images/project/heronosotros.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff5a5f, #ff8a8e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .project-image {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+            border-bottom: 3px solid #ff5a5f;
+        }
+
+        .category-badge {
+            background: #ff5a5f;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .client-logo {
+            max-height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff5a5f;
+            margin-bottom: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #ff5a5f;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ff5a5f;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #ff5a5f;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+
+            .service-card {
+                margin-bottom: 30px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target="#po_header">
+    <!-- Page Loader -->
+    <div id="overlayer"></div>
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="assets/images/logo/preloader.png" alt="Logo Winsan" class="preloader-logo">
+        </div>
+    </div>
+    <!-- End Page Loader -->
+
+    <!-- Header start here -->
+    <header class="header sec-header po-background" id="po_header">
+        <div class="container">
+            <div class="row mx-md-0 align-items-center">
+                <!-- Logo + título -->
+                <div class="col-6 col-sm-4 page-logo">
+                    <div class="po_logo">
+                        <a href="index.html" class="main-logo-container">
+                            <img src="assets/images/logo/logopeque.png" alt="Logo" class="main-logo-img">
+                            <div class="main-logo-text">
+                                <h1>
+                                    SOLUCIONES INDUSTRIALES <br>
+                                    <span
+                                        style="display:block; text-align:center; font-size:16px; font-weight:600; color:#ddd;">
+                                        WINSAN S.A.C
+                                    </span>
+                                </h1>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Menú + contacto -->
+                <div class="col-6 col-sm-8 menu-bar p-0 d-flex justify-content-end align-items-center">
+                    <nav class="navbar navbar-expand-lg sec-navbar navbar-light nabar-own p-0">
+                        <div class="container-fluid p-0">
+                            <button class="navbar-toggler sec-navbar-toggler collapsed" type="button"
+                                data-toggle="collapse" data-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent" aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon sec-navbar-toggler">
+                                    <span class="menu_line_1"></span>
+                                    <span class="menu_line_2"></span>
+                                    <span class="menu_line_3"></span>
+                                </span>
+                            </button>
+
+                            <div class="collapse navbar-collapse po-navbar-collapse" id="navbarSupportedContent">
+                                <ul class="navbar-nav mb-0 justify-content-end" id="main_nav">
+                                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                                    <li class="nav-item"><a class="nav-link active" href="proyectos.html">Proyectos</a>
+                                    </li>
+                                    <li class="nav-item text-center">
+                                        <a href="contactanos.html"
+                                            class="btn subscribe1-btn btn-sm mt-2">Contáctanos</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Header end -->
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center wow fadeInUp">
+                    <h1 class="display-4 font-weight-bold mb-3">Nuestros Proyectos Industriales</h1>
+                    <p class="lead mb-4">Más de 7 años de experiencia brindando soluciones integrales en mantenimiento,
+                        fabricación, montaje y servicios generales para la industria peruana</p>
+                    <a href="#servicios" class="btn subscribe1-btn btn-lg">Explorar Servicios</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section class="py-5 bg-light" id="introduccion">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="mb-4">Nuestra Capacidad Profesional y Tecnológica</h2>
+                    <p class="lead mb-4">
+                        Respaldados por un equipo unido, permanente y capacitado, ofrecemos diferentes alternativas de
+                        servicio que cumplen con nuestros objetivos principales: ser una empresa competitiva, confiable
+                        y de excelencia en el sector industrial. Actualmente nuestra cobertura de servicio se desarrolla en las siguientes áreas:
+                        <span style="color: #34495e; font-weight: bold;"> Mantenimiento, Fabricación, Montaje y Desmontaje, Servicios Generales, Trabajos en
+                            Taller, Trabajos Privados, entre otros.</span>
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/images/project/imagen1.jpeg" alt="Equipo de trabajo WINSAN"
+                        class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Servicios Principales -->
+<section class="py-5" style="background-color: #2c3e50;" id="servicios">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center text-white">
+                <h2 class="mb-3">Nuestros Servicios Especializados</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Servicio 1 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="service-card wow fadeInUp">
+                    <img src="assets/images/project/imagen2.jpeg" alt="Mantenimiento Industrial"
+                        class="project-image">
+                    <div class="p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <span class="category-badge">Mantenimiento</span>
+                        <h4 class="mt-3 mb-2">Mantenimiento Industrial</h4>
+                        <p class="text-muted mb-3">
+                            Mantenimiento especializado de equipos y líneas de producción para garantizar máxima
+                            eficiencia operativa.
+                        </p>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Línea envasadora de botellas</li>
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Lavadoras industriales</li>
+                            <li><i class="fas fa-check text-success mr-2"></i> Motores y reductores</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="service-card wow fadeInUp" data-wow-delay="0.2s">
+                    <img src="assets/images/project/imagen4.jpeg" alt="Sistemas Eléctricos" class="project-image">
+                    <div class="p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span class="category-badge">Eléctrico</span>
+                        <h4 class="mt-3 mb-2">Sistemas Eléctricos</h4>
+                        <p class="text-muted mb-3">
+                            Instalación, mantenimiento y optimización de sistemas eléctricos industriales.
+                        </p>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Cableado eléctrico completo</li>
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Tableros de control</li>
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Sistemas de iluminación</li>
+                            <li><i class="fas fa-check text-success mr-2"></i> Automatización industrial</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="service-card wow fadeInUp" data-wow-delay="0.4s">
+                    <img src="assets/images/project/imagen3.jpeg" alt="Estructuras Metálicas" class="project-image">
+                    <div class="p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <span class="category-badge">Fabricación</span>
+                        <h4 class="mt-3 mb-2">Estructuras Metálicas</h4>
+                        <p class="text-muted mb-3">
+                            Diseño, fabricación e instalación de estructuras metálicas para la industria.
+                        </p>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Plataformas y pasarelas</li>
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Guardas de seguridad</li>
+                            <li class="mb-1"><i class="fas fa-check text-success mr-2"></i> Estructuras soporte</li>
+                            <li><i class="fas fa-check text-success mr-2"></i> Escaleras y barandas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Proyectos Destacados -->
+    <section class="py-5 bg-light" id="proyectos-destacados">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="mb-3">Proyectos Destacados</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Proyecto 1 -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="row no-gutters h-100">
+                            <div class="col-md-6">
+                                <img src="assets/images/project/imagen6.jpeg" class="card-img h-100"
+                                    alt="Proyecto Backus Motupe" style="object-fit: cover;">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body p-4">
+                                    <span class="badge badge-primary mb-2">BACKUS - MOTUPE</span>
+                                    <h4 class="card-title mb-3">Mantenimiento Integral de Planta</h4>
+                                    <p class="card-text">
+                                        Servicios de mantenimiento especializado en líneas de producción de la planta
+                                        Backus Motupe, incluyendo líneas 1 y 3, ingeniería, BTS y toda la planta.
+                                    </p>
+                                    <div class="timeline mt-4">
+                                        <div class="timeline-item">
+                                            <h6 class="mb-1">Línea Envasadora</h6>
+                                            <p class="small text-muted mb-0">Mantenimiento preventivo y correctivo</p>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <h6 class="mb-1">Lavadora de Botellas</h6>
+                                            <p class="small text-muted mb-0">Cambio de motor y mantenimiento general</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="row no-gutters h-100">
+                            <div class="col-md-6">
+                                <img src="assets/images/project/imagen5.jpeg" class="card-img h-100"
+                                    alt="Estructuras Metálicas" style="object-fit: cover;">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body p-4">
+                                    <span class="badge badge-success mb-2">FABRICACIÓN METÁLICA</span>
+                                    <h4 class="card-title mb-3">Infraestructura Industrial</h4>
+                                    <p class="card-text">
+                                        Diseño y fabricación de estructuras metálicas para soporte, seguridad y
+                                        operación en plantas industriales.
+                                    </p>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="fas fa-cog text-primary mr-2"></i> Plataformas
+                                            metálicas</li>
+                                        <li class="mb-2"><i class="fas fa-cog text-primary mr-2"></i> Barandas y
+                                            cerramientos</li>
+                                        <li class="mb-2"><i class="fas fa-cog text-primary mr-2"></i> Estructuras
+                                            soporte para tecles</li>
+                                        <li class="mb-2"><i class="fas fa-cog text-primary mr-2"></i> Escaleras en tubo
+                                            galvanizado</li>
+                                        <li><i class="fas fa-cog text-primary mr-2"></i> Guardas para motores y bombas
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Galería de Proyectos -->
+    <section class="py-5 bg-light" id="galeria">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="mb-3">Galería de Proyectos</h2>
+                </div>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Imagen 1 -->
+                <div class="gallery-item">
+                    <img src="assets/images/project/imagen7.jpeg" alt="Trabajos en planta">
+                    <div class="gallery-overlay">
+                        <h5 class="mb-1">Mantenimiento en Planta</h5>
+                        <p class="small mb-0">Trabajos especializados en línea de producción</p>
+                    </div>
+                </div>
+
+
+                <!-- Imagen 3 -->
+                <div class="gallery-item">
+                    <img src="assets/images/project/imagen8.jpeg" alt="Estructuras metálicas">
+                    <div class="gallery-overlay">
+                        <h5 class="mb-1">Fabricación Metálica</h5>
+                        <p class="small mb-0">Estructuras y plataformas industriales</p>
+                    </div>
+                </div>
+
+                <!-- Imagen 4 -->
+                <div class="gallery-item">
+                    <img src="assets/images/project/imagen9.jpeg" alt="Servicios generales">
+                    <div class="gallery-overlay">
+                        <h5 class="mb-1">Servicios Generales</h5>
+                        <p class="small mb-0">Pintura y mantenimiento de instalaciones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Detallados -->
+    <section class="py-5" id="servicios-detallados" style="background-color: #2c3e50;">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="mb-3 text-white">Servicios Específicos</h2>
+                </div>
+            </div>
+
+            <div class="row text-white">
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <h4 class="mb-3"><i class="fas fa-tools text-primary mr-2"></i> Mantenimiento Industrial</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Mantenimiento de
+                                línea envasadora de botellas Backus Motupe</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Mantenimiento de
+                                lavadora de botellas en Backus Motupe</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Desmontaje,
+                                mantenimiento y montaje de moto reductor y eje</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Desmontaje y montaje
+                                de coronador y tazón calderín en llenadora de botellas</li>
+                            <li><i class="fas fa-check-circle text-success mr-2"></i> Mantenimiento eléctrico industrial
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="mb-3"><i class="fas fa-bolt text-primary mr-2"></i> Sistemas Eléctricos</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Instalación de
+                                cableado eléctrico completo</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Luminaria interior y
+                                exterior industrial</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Mantenimiento de
+                                tableros y equipos eléctricos</li>
+                            <li><i class="fas fa-check-circle text-success mr-2"></i> Automatización y control
+                                industrial</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="mb-4">
+                        <h4 class="mb-3"><i class="fas fa-industry text-primary mr-2"></i> Fabricación y Montaje</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Fabricación e
+                                instalación de guardas para motor y bombas</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Fabricación y montaje
+                                de estructura soporte para tecle</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Fabricación e
+                                instalación de plataformas metálicas</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Fabricación e
+                                instalación de baranda y cerramientos de seguridad</li>
+                            <li><i class="fas fa-check-circle text-success mr-2"></i> Fabricación e instalación de
+                                escaleras con tubo galvanizado e inox</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="mb-3"><i class="fas fa-cogs text-primary mr-2"></i> Servicios Generales</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Pintura exterior e
+                                interior de ambientes industriales</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Fabricación de
+                                protectores en mica acrílica</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Limpieza de pozos y
+                                sistemas de drenaje</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Instalación de brazo
+                                hidráulico</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success mr-2"></i> Reparación de
+                                tuberías y sistemas de fluidos</li>
+                            <li><i class="fas fa-check-circle text-success mr-2"></i> Trabajos en línea 1, línea 3,
+                                ingeniería, BTS - Planta Backus Motupe</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-5" style="background: white; color: black;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h2 class="mb-3">¿Listo para potenciar su operación industrial?</h2>
+                    <p class="lead mb-0">Contáctenos para una evaluación gratuita de sus necesidades y un presupuesto
+                        personalizado.</p>
+                </div>
+                <div class="col-lg-4 text-lg-right">
+                    <a href="contactanos.html" class="btn subscribe1-btn btn-lg">Solicitar Cotización</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contactUs">
+        <div class="container">
+            <div class="row">
+                <!-- Columna 1: Logo y descripción -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <div class="footer-logo mb-3">
+                            <a href="index.html">
+                                <img src="assets/images/logo/logofooter.png" alt="WINSAN Logo" class="img-fluid">
+                            </a>
+                        </div>
+                        <p class="footer-text">
+                            <strong>Soluciones Industriales WINSAN S.A.C.</strong><br>
+                            Más de 7 años brindando soluciones en mantenimiento y proyectos industriales con garantía,
+                            seguridad y experiencia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Contacto y oficina -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Contáctanos</h4>
+                        <div class="footer-contact-info">
+                            <p class="footer-text">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:solind@winsan.com" class="po-wtext"> solind@winsan.com</a>
+                            </p>
+                            <p class="footer-text">
+                                <i class="fas fa-phone-alt"></i>
+                                <a href="tel:+51940858489" class="po-wtext"> +51 940 858 489</a>
+                            </p>
+                        </div>
+
+                        <h4 class="footer-title mt-4">Nuestra Oficina</h4>
+                        <p class="footer-text">
+                            <i class="fas fa-map-marker-alt"></i> Nicolás Carnero #139<br>
+                            Motupe - Lambayeque - Perú
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Enlaces -->
+                <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Enlaces</h4>
+                        <ul class="footer-link">
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                            <li><a href="proyectos.html">Proyectos</a></li>
+                            <li><a href="contactanos.html">Contáctanos</a></li>
+                            <li><a href="terminoscondiciones.html">Términos y Condiciones</a></li>
+                            <li><a href="politicasprivacidad.html">Políticas de Privacidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Columna 4: Redes sociales -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="footer-col">
+                        <h4 class="footer-title">Síguenos</h4>
+                        <div class="social-link">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                        <div class="mt-4">
+                            <p class="footer-text small">
+                                <i class="fas fa-clock"></i> Horario de atención:<br>
+                                Lunes a Viernes: 8:00 AM - 6:00 PM<br>
+                                Sábados: 8:00 AM - 1:00 PM
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Línea divisoria -->
+            <div class="row">
+                <div class="col-12">
+                    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="footer-bottom text-center">
+                        <p class="mb-0">
+                            © 2025 <strong>WINSAN S.A.C.</strong> · Todos los derechos reservados.<br>
+                            Desarrollado por <span style="color:#ff5a5f;">CocoNan Enterprise</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a id="whatsapp-btn" href="https://wa.me/51940858489" target="_blank" aria-label="Chatea con nosotros en WhatsApp"
+        class="btn btn-success rounded-circle d-flex align-items-center justify-content-center position-fixed"
+        style="width: 60px; height: 60px; bottom: 20px; right: 20px; z-index: 1035;">
+        <i class="fab fa-whatsapp fa-2x"></i>
+    </a>
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        new WOW().init();
+
+        // Smooth scrolling para enlaces internos
+        $(document).ready(function () {
+            $('a[href^="#"]').on('click', function (event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 80
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
